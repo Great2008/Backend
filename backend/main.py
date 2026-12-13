@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import accounts
 import db
+import questions
 from auth import require_admin
 from config import ALLOWED_ORIGINS
 
@@ -17,8 +18,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="READS API", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["*"], allow_headers=["Authorization", "Content-Type"])
+app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["*"], allow_headers=["Authorization", "Content-Type"], expose_headers=["Content-Disposition"])
 app.include_router(accounts.router)
+app.include_router(questions.router)
 
 
 @app.get("/api/health")
