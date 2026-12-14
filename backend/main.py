@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import accounts
 import db
 import questions
+import quizzes
 from auth import require_admin
 from config import ALLOWED_ORIGINS
 
@@ -21,6 +22,7 @@ app = FastAPI(title="READS API", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["*"], allow_headers=["Authorization", "Content-Type"], expose_headers=["Content-Disposition"])
 app.include_router(accounts.router)
 app.include_router(questions.router)
+app.include_router(quizzes.router)
 
 
 @app.get("/api/health")
