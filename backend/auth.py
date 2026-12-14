@@ -1,3 +1,4 @@
+import logging
 from uuid import UUID
 
 import jwt
@@ -8,6 +9,7 @@ import db
 from config import SUPABASE_URL
 
 ISSUER = f"{SUPABASE_URL}/auth/v1"
+log = logging.getLogger("uvicorn.error")
 jwks = jwt.PyJWKClient(f"{ISSUER}/.well-known/jwks.json", cache_keys=True)
 bearer = HTTPBearer()
 
@@ -26,9 +28,12 @@ def token_user_id(credentials: HTTPAuthorizationCredentials = Depends(bearer)) -
             options={"require": ["exp", "sub"]},
         )
         return UUID(claims["sub"])
-    except jwt.PyJWKClientConnectionError:
+    except jwt.PyJWKClientConnectionError as error:
+        log.warning("Cannot fetch signing keys from %s: %s", ISSUER, error)
         raise HTTPException(503, "Sign-in check is unavailable, try again")
-    except (jwt.PyJWTError, ValueError):
+    except (jwt.PyJWTError, ValueError) as error:
+        # Logs the reason only, never the token.
+        log.warning("Sign-in rejected (%s): %s. Expected issuer %s", type(error).__name__, error, ISSUER)
         raise HTTPException(401, "Invalid or expired sign-in")
 
 
