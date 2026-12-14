@@ -67,7 +67,7 @@ export default function App() {
     <>
       {session && <header>
         <strong><img src="/mark-light.png" alt="" width="40" />KNOVA</strong>
-        <button onClick={() => supabase.auth.signOut()}>Sign out</button>
+        {!(me?.ready || me?.role === 'admin') && <button onClick={() => supabase.auth.signOut()}>Sign out</button>}
       </header>}
       {page}
     </>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from './lib.js'
+import { Menu, Points, Profile } from './Menu.jsx'
 
 const REASONS = {
   awarded: 'Points added.',
@@ -103,6 +104,7 @@ export default function Study() {
   const [topics, setTopics] = useState(null)
   const [points, setPoints] = useState(0)
   const [quiz, setQuiz] = useState(null)
+  const [view, setView] = useState('home')
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -122,7 +124,12 @@ export default function Study() {
 
   const subjects = [...new Set(topics?.map((t) => t.subject))]
 
+  const menu = <Menu points={points} go={setView} />
+  if (view === 'points') return <><Points balance={points} />{menu}</>
+  if (view === 'me') return <><Profile />{menu}</>
+
   return (
+    <>
     <main>
       <section className="hero balance">
         <div><h1>{points}</h1><p>points earned</p></div>
@@ -143,5 +150,7 @@ export default function Study() {
         </section>
       ))}
     </main>
+    {menu}
+    </>
   )
 }
