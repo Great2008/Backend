@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import accounts
 import db
+import mocks
 import questions
 import quizzes
 from auth import require_admin
@@ -23,6 +24,7 @@ app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=
 app.include_router(accounts.router)
 app.include_router(questions.router)
 app.include_router(quizzes.router)
+app.include_router(mocks.router)
 
 
 @app.get("/api/health")

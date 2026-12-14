@@ -24,3 +24,9 @@ def reward(correct: int, total: int, *, late: bool, recent_retake: bool, earned_
     if points <= 0:
         return 0, "daily_cap_reached"
     return points, "awarded"
+
+# Mock exams. Full size follows the UTME pattern: confirm against the current JAMB brochure.
+MOCK_SIZES = {
+    "short": {"english": 6, "other": 4, "minutes": 12},
+    "full": {"english": 60, "other": 40, "minutes": 120},
+}

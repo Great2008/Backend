@@ -70,3 +70,15 @@ main:has(~ .fab) { padding-bottom: 110px; }
 .trail small { display: block; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
 .chips li { padding: 8px 14px; background: var(--wash); border-radius: 99px; }
+
+/* Mock exam */
+.tabs { display: flex; gap: 8px; overflow-x: auto; }
+.tabs button { width: auto; flex: none; margin: 0; padding: 8px 14px; background: var(--wash); color: var(--purple); }
+.tabs button.on { background: var(--purple); color: var(--white); }
+.pair { display: flex; gap: 8px; }
+.map { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; margin: 12px 0; }
+.map button { margin: 0; padding: 10px 0; background: var(--wash); color: var(--ink); border: 2px solid transparent; border-radius: 10px; }
+.map button.done { background: var(--green); }
+.map button.on { border-color: var(--purple); }
+details { padding: 10px 0; border-bottom: 1px solid var(--line); }
+summary { font-weight: 600; cursor: pointer; }

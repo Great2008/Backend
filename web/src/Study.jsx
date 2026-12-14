@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from './lib.js'
 import { Menu, Points, Profile } from './Menu.jsx'
+import Mock from './Mock.jsx'
 
 const REASONS = {
   awarded: 'Points added.',
@@ -126,6 +127,7 @@ export default function Study() {
 
   const menu = <Menu points={points} go={setView} />
   if (view === 'points') return <><Points balance={points} />{menu}</>
+  if (view === 'mock') return <Mock menu={menu} />
   if (view === 'me') return <><Profile />{menu}</>
 
   return (

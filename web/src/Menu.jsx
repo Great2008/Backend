@@ -22,7 +22,7 @@ export function Menu({ points, go }) {
             <button className="tile big" autoFocus onClick={() => pick('home')}>Practise<small>Topic quizzes</small></button>
             <button className="tile gold" onClick={() => pick('points')}>{points}<small>points</small></button>
             <button className="tile green" onClick={() => pick('me')}>Profile<small>Your subjects</small></button>
-            <button className="tile soon" disabled>Mock exam<small>Coming soon</small></button>
+            <button className="tile purple" onClick={() => pick('mock')}>Mock exam<small>Timed practice</small></button>
             <button className="tile soon" disabled>SAGE<small>Coming soon</small></button>
             <button className="tile wide" onClick={() => supabase.auth.signOut()}>Sign out</button>
           </nav>
