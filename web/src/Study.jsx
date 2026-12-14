@@ -11,6 +11,10 @@ const REASONS = {
   already_rewarded: 'You already earned points for this topic.',
 }
 
+const NAMES = { ENG: 'Use of English', MTH: 'Mathematics', PHY: 'Physics', CHM: 'Chemistry', BIO: 'Biology' }
+
+const newId = () => crypto.randomUUID?.() || '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16))
+
 function Quiz({ quiz, onDone }) {
   const [result, setResult] = useState(quiz)
   const [answers, setAnswers] = useState({})
@@ -45,11 +49,15 @@ function Quiz({ quiz, onDone }) {
     <main>
       {done ? (
         <section className="score">
-          <h1>{result.score} of {result.max_score}</h1>
+          <div className="ring" style={{ '--done': `${(result.score / result.max_score) * 100}%` }}><h1>{result.score}/{result.max_score}</h1></div>
           {result.points && <p>+{result.points.awarded} points. {REASONS[result.points.reason]}</p>}
         </section>
       ) : (
-        <p className="clock">{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')} left</p>
+        <div className="clock">
+          <span>{Object.keys(answers).length} of {result.questions.length} answered</span>
+          <span>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')} left</span>
+          <progress value={Object.keys(answers).length} max={result.questions.length} />
+        </div>
       )}
 
       {result.questions.map((q, n) => {
@@ -106,24 +114,33 @@ export default function Study() {
 
   async function start(topic_id) {
     setError('')
-    try { setQuiz(await api('/quizzes', 'POST', { topic_id, client_ref: crypto.randomUUID() })) }
+    try { setQuiz(await api('/quizzes', 'POST', { topic_id, client_ref: newId() })) }
     catch (e) { setError(e.message) }
   }
 
   if (quiz) return <Quiz quiz={quiz} onDone={() => setQuiz(null)} />
 
+  const subjects = [...new Set(topics?.map((t) => t.subject))]
+
   return (
     <main>
-      <h1>Choose a topic</h1>
-      <p><span className="points">{points} points</span></p>
+      <section className="hero balance">
+        <div><h1>{points}</h1><p>points earned</p></div>
+        <img src="/mark-light.png" alt="" width="96" />
+      </section>
       <p role="alert">{error}</p>
       {!topics && !error && <p>Loading topics…</p>}
       {topics?.length === 0 && <p>No questions for your subjects yet. Check back soon.</p>}
-      {topics?.map((t) => (
-        <button className="topic" key={t.id} onClick={() => start(t.id)}>
-          <strong>{t.name}</strong>
-          <span>{t.subject}, {t.questions} {t.questions === 1 ? 'question' : 'questions'}</span>
-        </button>
+      {subjects.map((code) => (
+        <section key={code}>
+          <h2>{NAMES[code] || code}</h2>
+          {topics.filter((t) => t.subject === code).map((t) => (
+            <button className="topic" key={t.id} onClick={() => start(t.id)}>
+              <strong>{t.name}</strong>
+              <span>{t.questions} {t.questions === 1 ? 'question' : 'questions'}</span>
+            </button>
+          ))}
+        </section>
       ))}
     </main>
   )

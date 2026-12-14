@@ -20,6 +20,8 @@ export default function Onboarding({ me, onChange }) {
   const fields = (event) => { event.preventDefault(); return Object.fromEntries(new FormData(event.target)) }
   const toggle = (id) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id])
 
+  const stage = [me.date_of_birth, me.terms_accepted, me.guardian_consent !== 'required', me.subjects.length === 4].filter(Boolean).length
+
   let step
   if (!me.date_of_birth) step = (
     <form onSubmit={(e) => save('/me', 'PATCH', fields(e))}>
@@ -64,5 +66,5 @@ export default function Onboarding({ me, onChange }) {
     </section>
   )
 
-  return <main>{step}<p role="alert">{error}</p></main>
+  return <main><progress value={stage} max="4" aria-label="Setup progress" />{step}<p role="alert">{error}</p></main>
 }

@@ -20,10 +20,13 @@ function SignIn() {
   }
 
   return (
-    <main>
-      <h1>Learn. Grow. Excel.</h1>
-      <p>Practise for your UTME with KNOVA.</p>
-      <form onSubmit={send}>
+    <main className="signin">
+      <div className="hero">
+        <img src="/mark-light.png" alt="" width="132" />
+        <h1>Learn. Grow. Excel.</h1>
+        <p>Practise for your UTME with KNOVA.</p>
+      </div>
+      <form className="card" onSubmit={send}>
         {isNew && <label>Full name<input name="name" required minLength={2} /></label>}
         <label>Email<input name="email" type="email" required /></label>
         <label>Password<input name="password" type="password" required minLength={8} /></label>
@@ -62,10 +65,10 @@ export default function App() {
 
   return (
     <>
-      <header>
-        <strong>KNOVA</strong>
-        {session && <button onClick={() => supabase.auth.signOut()}>Sign out</button>}
-      </header>
+      {session && <header>
+        <strong><img src="/mark-light.png" alt="" width="40" />KNOVA</strong>
+        <button onClick={() => supabase.auth.signOut()}>Sign out</button>
+      </header>}
       {page}
     </>
   )
