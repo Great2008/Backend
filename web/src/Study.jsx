@@ -3,6 +3,7 @@ import { api } from './lib.js'
 import { Menu, Points, Profile } from './Menu.jsx'
 import Mock from './Mock.jsx'
 import Sage from './Sage.jsx'
+import Admin from './Admin.jsx'
 
 const REASONS = {
   awarded: 'Points added.',
@@ -107,12 +108,13 @@ export default function Study() {
   const [points, setPoints] = useState(0)
   const [quiz, setQuiz] = useState(null)
   const [view, setView] = useState('home')
+  const [isAdmin, setAdmin] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
     if (quiz) return
-    Promise.all([api('/topics'), api('/me/points')])
-      .then(([list, p]) => { setTopics(list); setPoints(p.balance) })
+    Promise.all([api('/topics'), api('/me/points'), api('/me')])
+      .then(([list, p, me]) => { setTopics(list); setPoints(p.balance); setAdmin(me.role === 'admin') })
       .catch((e) => setError(e.message))
   }, [quiz])
 
@@ -126,9 +128,10 @@ export default function Study() {
 
   const subjects = [...new Set(topics?.map((t) => t.subject))]
 
-  const menu = <Menu points={points} go={setView} />
+  const menu = <Menu points={points} go={setView} isAdmin={isAdmin} />
   if (view === 'points') return <><Points balance={points} />{menu}</>
   if (view === 'mock') return <Mock menu={menu} />
+  if (view === 'admin' && isAdmin) return <><Admin />{menu}</>
   if (view === 'sage') return <><Sage practise={start} startError={error} />{menu}</>
   if (view === 'me') return <><Profile />{menu}</>
 

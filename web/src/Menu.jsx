@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, supabase } from './lib.js'
 
 // Floating button that opens a board of tiles.
-export function Menu({ points, go }) {
+export function Menu({ points, go, isAdmin }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -24,6 +24,7 @@ export function Menu({ points, go }) {
             <button className="tile green" onClick={() => pick('me')}>Profile<small>Your subjects</small></button>
             <button className="tile purple" onClick={() => pick('mock')}>Mock exam<small>Timed practice</small></button>
             <button className="tile gold" onClick={() => pick('sage')}>SAGE<small>Revise mistakes</small></button>
+            {isAdmin && <button className="tile admin" onClick={() => pick('admin')}>Admin<small>Questions and challenges</small></button>}
             <button className="tile wide" onClick={() => supabase.auth.signOut()}>Sign out</button>
           </nav>
         </div>
