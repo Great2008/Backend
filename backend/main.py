@@ -4,6 +4,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 import accounts
+import challenges
 import db
 import mocks
 import questions
@@ -24,6 +25,7 @@ app = FastAPI(title="READS API", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["*"], allow_headers=["Authorization", "Content-Type"], expose_headers=["Content-Disposition"])
 app.include_router(accounts.router)
 app.include_router(questions.router)
+app.include_router(challenges.router)
 app.include_router(quizzes.router)
 app.include_router(mocks.router)
 app.include_router(sage.router)

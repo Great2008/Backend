@@ -5,18 +5,20 @@ from quizzes import student
 
 router = APIRouter(prefix="/api/sage", tags=["sage"])
 
-# The student's latest answer to each question. Challenged answers wait for admin review,
+# The student's latest answer to each question. Challenges still waiting for review are hidden,
 # and questions in a quiz or mock that is still running are hidden so answers cannot leak.
 LATEST = """
 with latest as (
   select distinct on (aq.question_id) aq.question_id, aq.selected_option_id, aq.is_correct,
-         exists (select 1 from challenges c where c.attempt_question_id = aq.id) as challenged
+         exists (select 1 from challenges c where c.attempt_question_id = aq.id and c.review_status = 'pending') as challenged,
+         exists (select 1 from challenges c where c.attempt_question_id = aq.id) as had_challenge
   from attempt_questions aq join attempts a on a.id = aq.attempt_id
   where a.user_id = $1 and a.submitted_at is not null
   order by aq.question_id, a.submitted_at desc
 )
 select t.id as topic_id, s.code as subject, t.name as topic, q.id as question_id, q.body, q.explanation, l.is_correct,
-       (select o.label || '. ' || o.body from question_options o where o.id = l.selected_option_id) as your_answer,
+       coalesce((select o.label || '. ' || o.body from question_options o where o.id = l.selected_option_id),
+                case when l.had_challenge then 'None is correct (your challenge was not accepted)' end) as your_answer,
        (select o.label || '. ' || o.body from question_options o where o.question_id = q.id and o.is_correct) as correct_answer
 from latest l
 join questions q on q.id = l.question_id and q.status = 'published'
