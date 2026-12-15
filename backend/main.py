@@ -8,6 +8,7 @@ import db
 import mocks
 import questions
 import quizzes
+import sage
 from auth import require_admin
 from config import ALLOWED_ORIGINS
 
@@ -25,6 +26,7 @@ app.include_router(accounts.router)
 app.include_router(questions.router)
 app.include_router(quizzes.router)
 app.include_router(mocks.router)
+app.include_router(sage.router)
 
 
 @app.get("/api/health")

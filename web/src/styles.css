@@ -82,3 +82,6 @@ main:has(~ .fab) { padding-bottom: 110px; }
 .map button.on { border-color: var(--purple); }
 details { padding: 10px 0; border-bottom: 1px solid var(--line); }
 summary { font-weight: 600; cursor: pointer; }
+
+/* Keeps instructions, passages and questions on separate lines */
+legend, summary.body { white-space: pre-line; }
